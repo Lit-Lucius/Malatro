@@ -5,9 +5,18 @@ class Jokers(val name: String) extends IJokers{
   var chips=0
   def effect(): Unit ={
     if (name == "Greedy Joker")
-      for (i <- Hand.suit)
+      for (i <- play.suit)
         if (i == "Diamond")
           mult+=3
-    else if (name == "Devios Joker") 
+    else if (name == "Devious Joker")
+      //aun no se como implementar esto
+    else if (name == "Even Steven")
+      for (i <- play._type)
+        if (i == "pair")
+          mult+=4
+    else if (name == "Scary Face")
+      for (i <- play.number)
+        if (i>10)
+          chips+=30
   }
 }
