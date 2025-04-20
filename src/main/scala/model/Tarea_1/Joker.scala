@@ -1,6 +1,8 @@
 package model.Tarea_1
 
-class Joker(val name: String) extends IJokers{
+import model.Tarea_1.Jokers.IJokers
+
+class Joker(val name: String) extends IJokers with IScore{
   var mult=0
   var chips=0
   def effect(): Unit ={

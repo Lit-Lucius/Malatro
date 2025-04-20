@@ -1,6 +1,8 @@
 package model.Tarea_1
 
-class Cards(val number: Int, val suit: String) extends ICards{
+import model.Tarea_1.PlayableCards.ICards
+
+class Cards_prov(val number: Int, val suit: String) extends ICards{
   def value(): Int = {
     var pts = number
     if (pts==1)
