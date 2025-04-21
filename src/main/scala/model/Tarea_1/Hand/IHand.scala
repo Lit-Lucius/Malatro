@@ -6,5 +6,7 @@ import model.Tarea_1.PlayableCards.ICards
 trait IHand {
   def cards: Set[ICards]
   def jokers: Set[IJokers]
+  def playedHand:
+  def Discard:
 }
 
