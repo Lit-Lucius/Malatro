@@ -1,7 +1,5 @@
 package model
 
-import model.Tarea_1.Cards_prov
-import model.Tarea_1.Joker
 import munit.FunSuite
 
 class CardTest extends FunSuite{

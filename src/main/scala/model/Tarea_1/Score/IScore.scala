@@ -1,4 +1,4 @@
-package model.Tarea_1
+package model.Tarea_1.Score
 
 trait IScore {
   
