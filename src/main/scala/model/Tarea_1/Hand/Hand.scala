@@ -3,7 +3,15 @@ package model.Tarea_1.Hand
 import model.Tarea_1.Jokers.IJokers
 import model.Tarea_1.PlayableCards.ICards
 
-class Hand extends IHand{
-  def cards: Set[ICards]
-  def jokers: Set[IJokers]
+class Hand(private var currentCards: Set[ICards], private var currentJokers: Set[IJokers]) extends IHand{
+  def cards: Set[ICards] = currentCards
+  
+  def jokers: Set[IJokers] = currentJokers
+  
+  def playedHand(toPlay: Set[ICards]): Unit ={
+    currentCards = currentCards -- toPlay
+  }
+  def discard(toDiscard: Set[ICards]): Unit ={
+    currentCards = currentCards -- toDiscard
+  }
 }
