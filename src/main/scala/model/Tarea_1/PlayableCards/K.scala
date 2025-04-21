@@ -1,12 +1,14 @@
 package model.Tarea_1.PlayableCards
 
-class K(val number: Int, val suit: String) extends ICards{
+import model.Tarea_1.Suits.ISuits
+
+class K(val number: Int, val suit: ISuits) extends ICards{
   def value(): Int = 10
 
   def order(): Set[Int] = Set(number)
 
-  def suits(): String = suit
-
+  def suits(): ISuits = suit
+  
   def _type(): String = "figure"
 }
 
