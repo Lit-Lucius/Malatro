@@ -1,0 +1,10 @@
+package model.Tarea_1.Hand
+
+import model.Tarea_1.Jokers.IJokers
+import model.Tarea_1.PlayableCards.ICards
+
+trait IHand {
+  def cards: Set[ICards]
+  def jokers: Set[IJokers]
+}
+
