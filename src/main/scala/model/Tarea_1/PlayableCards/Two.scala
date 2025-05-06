@@ -10,4 +10,6 @@ class Two(val number: Int, val suit: ISuits) extends ICards{
   def suits(): ISuits = suit
   
   def _type(): String = "pair"
+  
+  def rank(): String = "Dos"
 }

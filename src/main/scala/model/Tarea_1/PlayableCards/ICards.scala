@@ -7,4 +7,5 @@ trait ICards {
   def order(): Set[Int]
   def suits(): ISuits
   def _type(): String 
+  def rank(): String
 }

@@ -10,5 +10,7 @@ class J(val number: Int, val suit: ISuits) extends ICards{
   def suits(): ISuits = suit
   
   def _type(): String = "figure"
+  
+  def rank(): String = "Jota"
 }
 

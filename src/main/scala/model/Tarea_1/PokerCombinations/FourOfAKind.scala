@@ -12,7 +12,8 @@ class FourOfAKind {
 
     val ordered = cards.toList.sortBy(card => card.order().max)
     val counts = scala.collection.mutable.Map[Int, Int]()
-
+    
+    //agregar los ordenes de las cartas en el mapa mutable
     for (card <- ordered) {
       val value = card.order().max
       if (counts.contains(value)) {
@@ -22,6 +23,7 @@ class FourOfAKind {
       }
     }
 
+    //ver si algun orden se repite 4 veces
     var four = false
 
     for ((_, count) <- counts) {
