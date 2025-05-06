@@ -4,7 +4,7 @@ import model.Tarea_1.PlayableCards.ICards
 import model.Tarea_1.Score.{IScore, Score}
 import model.Tarea_1.Suits.Diamond
 
-class Greedy_Joker extends IJokers{
+class Greedy_Joker extends IJokers with IScore {
   def effect(playedCards: Set[ICards], baseScore: IScore): IScore ={
     var count = 0
     for (card <- playedCards){

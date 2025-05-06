@@ -1,0 +1,41 @@
+package model.Tarea_1.PokerCombinations
+
+import model.Tarea_1.PlayableCards.ICards
+import model.Tarea_1.Score.{IScore, Score}
+
+class TwoPair {
+  def evaluate(cards: Set[ICards]): Option[IScore] = {
+    // Verificar que haya al menos 4 cartas
+    if (cards.size < 4) {
+      return None
+    }
+
+    val ordered = cards.toList.sortBy(card => card.order().max)
+    val counts = scala.collection.mutable.Map[Int, Int]()
+    
+    for (card <- ordered) {
+      val value = card.order().max
+      if (counts.contains(value)) {
+        counts(value) += 1
+      } else {
+        counts(value) = 1
+      }
+    }
+    
+    var pair = 0
+    for ((_, count) <- counts) {
+      if (count == 2) {
+        pair += 1
+      }
+    }
+
+    if (pair == 2) {
+      Some(Score(20, 2))
+    } 
+    else {
+      None
+    }
+  }
+}
+
+
