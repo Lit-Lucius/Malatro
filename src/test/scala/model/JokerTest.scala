@@ -8,7 +8,7 @@ import munit.FunSuite
 
 class JokerTest extends FunSuite{
   val baseScore = new Score(100, 1)
-
+// testing every joker
   test("Devious_Joker") {
     val straightCards = Set(
       new Five(new Heart()),

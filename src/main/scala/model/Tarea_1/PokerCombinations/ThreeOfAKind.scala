@@ -5,14 +5,15 @@ import model.Tarea_1.Score.{IScore, Score}
 
 class ThreeOfAKind extends ICombinations{
   def evaluate(cards: Set[ICards]): Option[IScore] = {
-    //ver que sean al menos 3 cartas, si no, no es un Three of a kind
+    //look if are at least 3 cards, if arent, cant be a TOK
     if (cards.size < 3){
       return None
     }
-
+    //auxiliary values (cards ordered by order and mutable map that will add the orders of cards)
     val ordered = cards.toList.sortBy(card => card.order().max)
     val counts = scala.collection.mutable.Map[Int, Int]()
-
+    
+    //same logic in four of a kind
     for (card <- ordered) {
       val value = card.order().max
       if (counts.contains(value)) {
@@ -21,7 +22,7 @@ class ThreeOfAKind extends ICombinations{
         counts(value) = 1
       }
     }
-
+    //but this time with 3 same orders
     var three = false
 
     for ((_, count) <- counts) {

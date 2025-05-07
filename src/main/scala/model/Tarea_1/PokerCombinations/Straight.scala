@@ -5,11 +5,11 @@ import model.Tarea_1.Score.{IScore, Score}
 
 class Straight extends ICombinations{
   def evaluate(cards: Set[ICards]): Option[IScore] = {
-    //ver si son 5 cartas, si no, no es un straight
+    //look if are 5 cards, if arent, cant be a straight
     if (cards.size != 5) {
       return None
     }
-    //ajsute para el As
+    //ace adjust whit auxiliary values
     val orderedCards = cards.toList.sortBy(card => card.order().max)
     val orderedValues = orderedCards.map(_.order().max)
     val acejustedValues = {
@@ -18,7 +18,7 @@ class Straight extends ICombinations{
       else orderedValues
     }
 
-    //verificar si son cartas de orden consecutivo
+    //look if are consecutive values
     for (i <- 0 until 4) {
       if (acejustedValues(i + 1) != acejustedValues(i) + 1) {
         return None

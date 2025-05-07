@@ -5,14 +5,15 @@ import model.Tarea_1.Score.{IScore, Score}
 
 class Pair extends ICombinations{
   def evaluate(cards: Set[ICards]): Option[IScore] = {
-    //ver que sean al menos 2 cartas, si no, no es un Pair
+    //look if are at least 2 cards, if not, is not a pair
     if (cards.size < 2) {
       return None
     }
-
+    //auxiliary values (cards ordered by order and mutable map that will add the orders of cards)
     val ordered = cards.toList.sortBy(card => card.order().max)
     val counts = scala.collection.mutable.Map[Int, Int]()
 
+    //same logic in four of a kind
     for (card <- ordered) {
       val value = card.order().max
       if (counts.contains(value)) {
@@ -22,6 +23,7 @@ class Pair extends ICombinations{
       }
     }
 
+    //but this time only with two same orders
     var two = false
 
     for ((_, count) <- counts) {

@@ -5,12 +5,12 @@ import model.Tarea_1.Score.{IScore, Score}
 
 class Flush extends ICombinations {
   def evaluate(cards: Set[ICards]): Option[IScore] ={
-    //ver si son 5 cartas, si no, no es un flush
+    //if are not 5 cards, cant be a flush
     if(cards.size != 5){
       return None
     }
 
-    //ver si son de la misma pinta
+    //if are not same suit, cant be a flush
     val firstSuit = cards.head.suits().suit
 
     for (card <- cards) {
@@ -18,7 +18,7 @@ class Flush extends ICombinations {
         return None
       }
     }
-
+    // if pass every "if", assigns the score
     Some(Score(35, 4))
   }
 }

@@ -5,15 +5,15 @@ import model.Tarea_1.Score.{IScore, Score}
 
 class FourOfAKind extends ICombinations{
   def evaluate(cards: Set[ICards]): Option[IScore] = {
-    //ver que sean al menos 4 cartas, si no, no es un Four of a kind
+    //if are less than 4 cards, cant be a FOK
     if (cards.size < 4) {
       return None
     }
-
+    //auxiliary values (cards ordered by order and mutable map that will add the orders of cards)
     val ordered = cards.toList.sortBy(card => card.order().max)
     val counts = scala.collection.mutable.Map[Int, Int]()
     
-    //agregar los ordenes de las cartas en el mapa mutable
+    //adding the orders in the mutable map
     for (card <- ordered) {
       val value = card.order().max
       if (counts.contains(value)) {
@@ -23,7 +23,7 @@ class FourOfAKind extends ICombinations{
       }
     }
 
-    //ver si algun orden se repite 4 veces
+    //if an order is in the map 4 times, assigns the score
     var four = false
 
     for ((_, count) <- counts) {

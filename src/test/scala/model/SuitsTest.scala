@@ -4,6 +4,7 @@ import model.Tarea_1.Suits.{Diamond, Heart, Club, Spade}
 import munit.FunSuite
 
 class SuitsTest extends FunSuite{
+  // testing correct suit names
   test("Diamond suit returns correct name") {
     val diamond = new Diamond()
     assert(diamond.suit == "Diamond")

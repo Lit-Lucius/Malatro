@@ -6,6 +6,7 @@ import model.Tarea_1.Suits.{Diamond, Heart, Spade, Club}
 import munit.FunSuite
 
 class CombinationsTest extends FunSuite{
+  //not much to coment but every single poker combination tested using evaluator to see the hierarchy
   test("StraightFlush") {
     val cards = Set(
       new Ace(new Heart),

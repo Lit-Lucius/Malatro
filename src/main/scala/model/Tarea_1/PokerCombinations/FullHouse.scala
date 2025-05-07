@@ -5,14 +5,15 @@ import model.Tarea_1.Score.{IScore, Score}
 
 class FullHouse extends ICombinations{
   def evaluate(cards: Set[ICards]): Option[IScore] = {
-    //ver que sean 5 cartas, si no, no es un full house
+    //if cards are not 5, cant be a FH
     if (cards.size != 5){
       return None
     }
-
+    //auxiliary values (cards ordered by order and mutable map that will add the orders of cards)
     val ordered = cards.toList.sortBy(card => card.order().max)
     val counts = scala.collection.mutable.Map[Int, Int]()
 
+    //same logic in four of a kind
     for (card <- ordered) {
       val value = card.order().max
       if (counts.contains(value)) {
@@ -21,7 +22,7 @@ class FullHouse extends ICombinations{
         counts(value) = 1
       }
     }
-    
+    //but this time, whit three same orders and other two same orders
     var three = false
     var two = false
 

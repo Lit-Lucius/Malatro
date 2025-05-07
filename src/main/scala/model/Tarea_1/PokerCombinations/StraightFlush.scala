@@ -5,12 +5,12 @@ import model.Tarea_1.Score.{IScore, Score}
 
 class StraightFlush extends ICombinations{
   def evaluate(cards: Set[ICards]): Option[IScore] = {
-    //ver si son 5 cartas, si no, no es un straightflush
+    //look is are 5 cards, if arent, cant be a SF
     if (cards.size != 5){
       return None
     }
 
-    //ver si son de la misma pinta
+    //look if are the same suit
     val firstSuit = cards.head.suits().suit
 
     for (card <- cards){
@@ -19,7 +19,7 @@ class StraightFlush extends ICombinations{
       }
     }
 
-    //ajsute para el As
+    //ace adjust with auxiliary values
     val orderedCards = cards.toList.sortBy(card => card.order().max)
     val orderedValues = orderedCards.map(_.order().max).sorted
     val acejustedValues = {
@@ -28,14 +28,13 @@ class StraightFlush extends ICombinations{
       else orderedValues
     }
 
-    //verificar si son cartas de orden consecutivo
+    //look if are consecutive values
     for (i <- 0 until 4){
       if (acejustedValues(i+1) != acejustedValues(i) + 1 ){
         return None
       }
     }
-
-    //si pasa todas las pruebas, retorna los chips extra y el multiplicador
+    
     Some(Score(100,8))
   }
 }

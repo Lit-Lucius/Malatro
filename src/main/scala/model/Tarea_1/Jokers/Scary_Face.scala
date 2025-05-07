@@ -5,10 +5,10 @@ import model.Tarea_1.Score.{IScore, Score}
 
 class Scary_Face extends IJokers{
   def effect(playedCards: Set[ICards], baseScore: IScore): IScore ={
-    var figures = 0
+    var figures = 0 //figures counter
     for(card <- playedCards) {
       if(card._type() == "figure"){
-        figures+=1
+        figures+=1 //for every figure in playedCards, the count add 1
       }
     }
     new Score(baseScore.Chips() + (figures * 30), baseScore.Multiplier())

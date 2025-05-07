@@ -4,6 +4,7 @@ import model.Tarea_1.TurnControl.TurnControl
 import munit.FunSuite
 
 class TurnControlTest extends FunSuite{
+  //testing turn control 
   test("3 plays max") {
     val tc = new TurnControl()
 

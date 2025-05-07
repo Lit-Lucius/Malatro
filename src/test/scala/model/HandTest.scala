@@ -7,7 +7,8 @@ import model.Tarea_1.Suits.{Club, Diamond, Heart, Spade}
 import munit.FunSuite
 
 class HandTest extends FunSuite{
-  test("Agregar cartas a la mano") {
+  //testing every function in hand
+  test("Add cards to hand") {
     val hand = new Hand(Set(), Set())
     val ace = new Ace(new Heart())
     hand.addCards(ace)
@@ -15,7 +16,7 @@ class HandTest extends FunSuite{
     assert(hand.cards.contains(ace))
   }
 
-  test("Agregar y remover jokers") {
+  test("Add and remove jokers") {
     val hand = new Hand(Set(), Set())
     val joker = new Devious_Joker()
     hand.addJokers(joker)
@@ -26,7 +27,7 @@ class HandTest extends FunSuite{
     assert(!hand.jokers.contains(joker))
   }
 
-  test("Jugar una mano elimina las cartas") {
+  test("Play hand") {
     val ace = new Ace(new Spade())
     val two = new Two(new Club())
     val hand = new Hand(Set(ace, two), Set())
@@ -36,7 +37,7 @@ class HandTest extends FunSuite{
     assert(hand.cards.contains(two))
   }
 
-  test("Descartar cartas elimina correctamente") {
+  test("Discard cards") {
     val king = new K(new Diamond())
     val queen = new Q(new Diamond())
     val hand = new Hand(Set(king, queen), Set())

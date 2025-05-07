@@ -8,7 +8,7 @@ class CardTest extends FunSuite{
   val diamond = new Diamond()
   val heart = new Heart()
 
-  // Instanciando las cartas
+  // Initalizing cards
   val ace = new Ace(diamond)
   val two = new Two(heart)
   val three = new Three(diamond)
@@ -23,7 +23,7 @@ class CardTest extends FunSuite{
   val queen = new Q(heart)
   val king = new K(diamond)
 
-
+// test for every single card
   test("Ace") {
     assert(ace.value() == 11)
     assert(ace.order() == Set(1, 14))
