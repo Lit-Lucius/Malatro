@@ -3,7 +3,7 @@ package model.Tarea_1.PokerCombinations
 import model.Tarea_1.PlayableCards.ICards
 import model.Tarea_1.Score.{IScore, Score}
 
-class TwoPair {
+class TwoPair extends ICombinations{
   def evaluate(cards: Set[ICards]): Option[IScore] = {
     // Verificar que haya al menos 4 cartas
     if (cards.size < 4) {

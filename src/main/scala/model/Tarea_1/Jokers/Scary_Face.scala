@@ -3,7 +3,7 @@ package model.Tarea_1.Jokers
 import model.Tarea_1.PlayableCards.ICards
 import model.Tarea_1.Score.{IScore, Score}
 
-class Scary_Face extends IJokers with IScore{
+class Scary_Face extends IJokers{
   def effect(playedCards: Set[ICards], baseScore: IScore): IScore ={
     var figures = 0
     for(card <- playedCards) {
@@ -11,6 +11,6 @@ class Scary_Face extends IJokers with IScore{
         figures+=1
       }
     }
-    Score(baseScore.Chips() + (figures * 30), baseScore.Multiplier())
+    new Score(baseScore.Chips() + (figures * 30), baseScore.Multiplier())
   }
 }

@@ -3,7 +3,7 @@ package model.Tarea_1.PokerCombinations
 import model.Tarea_1.PlayableCards.ICards
 import model.Tarea_1.Score.{IScore, Score}
 
-class Straight {
+class Straight extends ICombinations{
   def evaluate(cards: Set[ICards]): Option[IScore] = {
     //ver si son 5 cartas, si no, no es un straight
     if (cards.size != 5) {

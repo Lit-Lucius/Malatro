@@ -1,7 +1,17 @@
 package model.Tarea_1.Jokers
 
-import model.Tarea_1.Score.IScore
+import model.Tarea_1.PlayableCards.ICards
+import model.Tarea_1.PokerCombinations.Straight
+import model.Tarea_1.Score.{IScore, Score}
 
-class Devious_Joker extends IJokers with IScore{
-  
+class Devious_Joker extends IJokers{
+  def effect(playedCards: Set[ICards], baseScore: IScore) = {
+    val straight = new Straight()
+    if (straight.evaluate(playedCards).isDefined){
+      new Score(baseScore.Chips() + 100, baseScore.Multiplier())
+    }
+    else{
+      new Score(baseScore.Chips(), baseScore.Multiplier())
+    }
+  }
 }

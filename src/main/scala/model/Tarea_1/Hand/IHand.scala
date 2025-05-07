@@ -8,5 +8,8 @@ trait IHand {
   def jokers: Set[IJokers]
   def playedHand(toPlay: Set[ICards]): Unit
   def discard(toDiscard: Set[ICards]): Unit
+  def addCards(card:ICards): Unit
+  def addJokers(joker:IJokers): Unit
+  def removeJokers(joker:IJokers): Unit
 }
 

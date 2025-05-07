@@ -18,7 +18,7 @@ class TurnControl extends ITurnControl{
     }
   }
   
-  def canPlayMore: Boolean ={
+  def CanPlayMore: Boolean ={
     if(plays < maxPlays){
       true
     }
@@ -27,7 +27,7 @@ class TurnControl extends ITurnControl{
     }
   }
   
-  def canDiscardMore: Boolean ={
+  def CanDiscardMore: Boolean ={
     if(discards < maxDiscards){
       true
     }

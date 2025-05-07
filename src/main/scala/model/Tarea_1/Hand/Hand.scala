@@ -14,4 +14,13 @@ class Hand(private var currentCards: Set[ICards], private var currentJokers: Set
   def discard(toDiscard: Set[ICards]): Unit ={
     currentCards = currentCards -- toDiscard
   }
+  def addCards(card:ICards): Unit ={
+    currentCards += card
+  }
+  def addJokers(joker:IJokers): Unit ={
+    currentJokers += joker
+  }
+  def removeJokers(joker:IJokers): Unit ={
+    currentJokers -= joker
+  }
 }
