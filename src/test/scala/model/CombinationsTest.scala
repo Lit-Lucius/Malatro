@@ -58,8 +58,6 @@ class CombinationsTest extends FunSuite{
     )
     val evaluator = new Evaluator()
     val result = evaluator.evaluate(cards)
-    println(result.get.Multiplier())
-    println(result.get.Chips())
     assert(result.get.Chips() == 35)
     assert(result.get.Multiplier() == 4)
   }
