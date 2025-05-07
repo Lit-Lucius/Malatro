@@ -2,10 +2,10 @@ package model.Tarea_1.PlayableCards
 
 import model.Tarea_1.Suits.ISuits
 
-class J(val number: Int, val suit: ISuits) extends ICards{
+class J(val suit: ISuits) extends ICards{
   def value(): Int = 10
 
-  def order(): Set[Int] = Set(number)
+  def order(): Set[Int] = Set(11)
 
   def suits(): ISuits = suit
   

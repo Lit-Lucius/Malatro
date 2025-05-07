@@ -11,10 +11,10 @@ class Flush extends ICombinations {
     }
 
     //ver si son de la misma pinta
-    val firstSuit = cards.head.suits()
+    val firstSuit = cards.head.suits().suit
 
     for (card <- cards) {
-      if (card.suits() != firstSuit) {
+      if (card.suits().suit != firstSuit) {
         return None
       }
     }

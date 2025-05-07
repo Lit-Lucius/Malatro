@@ -1,8 +1,8 @@
 package model.Tarea_1.TurnControl
 
 class TurnControl extends ITurnControl{
-  private var maxPlays: Int = 3
-  private var maxDiscards: Int = 3
+  private val maxPlays: Int = 3
+  private val maxDiscards: Int = 3
   private var plays: Int = 0
   private var discards: Int = 0
   
