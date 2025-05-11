@@ -6,8 +6,8 @@ import model.Tarea_1.Score.{IScore, Score}
 class HighCard extends ICombinations{
   //if no one poker combination return score, highcard return
   def evaluate(cards: Set[ICards]): Option[IScore] = {
-    val ordered = cards.toList.sortBy(card => card.order().max)
-    val highest = ordered.last.order().max //future use
+    val ordered = cards.toList.sortBy(card => card.getOrder.max)
+    val highest = ordered.last.getOrder.max //future use
 
     Some(Score(5, 1)) 
   }

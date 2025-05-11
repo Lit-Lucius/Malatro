@@ -7,7 +7,7 @@ class Scary_Face extends IJokers{
   def effect(playedCards: Set[ICards], baseScore: IScore): IScore ={
     var figures = 0 //figures counter
     for(card <- playedCards) {
-      if(card._type() == "figure"){
+      if(card.get_Type == "figure"){
         figures+=1 //for every figure in playedCards, the count add 1
       }
     }

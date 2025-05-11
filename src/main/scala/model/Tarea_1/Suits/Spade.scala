@@ -1,5 +1,5 @@
 package model.Tarea_1.Suits
-
-class Spade extends ISuits{
-  def suit: String = "Spade" 
+ 
+object Spade extends AbstractSuit {
+  val suit: String = "Spade" 
 }

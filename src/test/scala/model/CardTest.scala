@@ -5,9 +5,8 @@ import model.Tarea_1.Suits.{Diamond, Heart}
 import munit.FunSuite
 
 class CardTest extends FunSuite{
-  val diamond = new Diamond()
-  val heart = new Heart()
-
+val diamond = Diamond
+val heart = Heart
   // Initalizing cards
   val ace = new Ace(diamond)
   val two = new Two(heart)
@@ -25,106 +24,106 @@ class CardTest extends FunSuite{
 
 // test for every single card
   test("Ace") {
-    assert(ace.value() == 11)
-    assert(ace.order() == Set(1, 14))
-    assert(ace.suits() == diamond)
-    assert(ace._type() == "impair")
-    assert(ace.rank() == "As")
+    assert(ace.getValue == 11)
+    assert(ace.getOrder == Set(1, 14))
+    assert(ace.getSuits == diamond)
+    assert(ace.get_Type == "impair")
+    assert(ace.getRank == "As")
   }
 
   test("Two") {
-    assert(two.value() == 2)
-    assert(two.order() == Set(2))
-    assert(two.suits() == heart)
-    assert(two._type() == "pair")
-    assert(two.rank() == "Dos")
+    assert(two.getValue == 2)
+    assert(two.getOrder == Set(2))
+    assert(two.getSuits == heart)
+    assert(two.get_Type == "pair")
+    assert(two.getRank == "Dos")
   }
 
   test("Three") {
-    assert(three.value() == 3)
-    assert(three.order() == Set(3))
-    assert(three.suits() == diamond)
-    assert(three._type() == "impair")
-    assert(three.rank() == "Tres")
+    assert(three.getValue == 3)
+    assert(three.getOrder == Set(3))
+    assert(three.getSuits == diamond)
+    assert(three.get_Type == "impair")
+    assert(three.getRank == "Tres")
   }
 
   test("Four") {
-    assert(four.value() == 4)
-    assert(four.order() == Set(4))
-    assert(four.suits() == heart)
-    assert(four._type() == "pair")
-    assert(four.rank() == "Cuatro")
+    assert(four.getValue == 4)
+    assert(four.getOrder == Set(4))
+    assert(four.getSuits == heart)
+    assert(four.get_Type == "pair")
+    assert(four.getRank == "Cuatro")
   }
 
   test("Five") {
-    assert(five.value() == 5)
-    assert(five.order() == Set(5))
-    assert(five.suits() == diamond)
-    assert(five._type() == "impair")
-    assert(five.rank() == "Cinco")
+    assert(five.getValue == 5)
+    assert(five.getOrder == Set(5))
+    assert(five.getSuits == diamond)
+    assert(five.get_Type == "impair")
+    assert(five.getRank == "Cinco")
   }
 
   test("Six") {
-    assert(six.value() == 6)
-    assert(six.order() == Set(6))
-    assert(six.suits() == heart)
-    assert(six._type() == "pair")
-    assert(six.rank() == "Seis")
+    assert(six.getValue == 6)
+    assert(six.getOrder == Set(6))
+    assert(six.getSuits == heart)
+    assert(six.get_Type == "pair")
+    assert(six.getRank == "Seis")
   }
 
   test("Seven") {
-    assert(seven.value() == 7)
-    assert(seven.order() == Set(7))
-    assert(seven.suits() == diamond)
-    assert(seven._type() == "impair")
-    assert(seven.rank() == "Siete")
+    assert(seven.getValue == 7)
+    assert(seven.getOrder == Set(7))
+    assert(seven.getSuits == diamond)
+    assert(seven.get_Type == "impair")
+    assert(seven.getRank == "Siete")
   }
 
   test("Eight") {
-    assert(eight.value() == 8)
-    assert(eight.order() == Set(8))
-    assert(eight.suits() == heart)
-    assert(eight._type() == "pair")
-    assert(eight.rank() == "Ocho")
+    assert(eight.getValue == 8)
+    assert(eight.getOrder == Set(8))
+    assert(eight.getSuits == heart)
+    assert(eight.get_Type == "pair")
+    assert(eight.getRank == "Ocho")
   }
 
   test("Nine") {
-    assert(nine.value() == 9)
-    assert(nine.order() == Set(9))
-    assert(nine.suits() == diamond)
-    assert(nine._type() == "impair")
-    assert(nine.rank() == "Nueve")
+    assert(nine.getValue == 9)
+    assert(nine.getOrder == Set(9))
+    assert(nine.getSuits == diamond)
+    assert(nine.get_Type == "impair")
+    assert(nine.getRank == "Nueve")
   }
 
   test("Ten") {
-    assert(ten.value() == 10)
-    assert(ten.order() == Set(10))
-    assert(ten.suits() == heart)
-    assert(ten._type() == "pair")
-    assert(ten.rank() == "Diez")
+    assert(ten.getValue == 10)
+    assert(ten.getOrder == Set(10))
+    assert(ten.getSuits == heart)
+    assert(ten.get_Type == "pair")
+    assert(ten.getRank == "Diez")
   }
 
   test("J") {
-    assert(jack.value() == 10)
-    assert(jack.order() == Set(11))
-    assert(jack.suits() == diamond)
-    assert(jack._type() == "figure")
-    assert(jack.rank() == "Jota")
+    assert(jack.getValue == 10)
+    assert(jack.getOrder == Set(11))
+    assert(jack.getSuits == diamond)
+    assert(jack.get_Type == "figure")
+    assert(jack.getRank == "Jota")
   }
 
   test("Q") {
-    assert(queen.value() == 10)
-    assert(queen.order() == Set(12))
-    assert(queen.suits() == heart)
-    assert(queen._type() == "figure")
-    assert(queen.rank() == "Reina")
+    assert(queen.getValue == 10)
+    assert(queen.getOrder == Set(12))
+    assert(queen.getSuits == heart)
+    assert(queen.get_Type == "figure")
+    assert(queen.getRank == "Reina")
   }
 
   test("K") {
-    assert(king.value() == 10)
-    assert(king.order() == Set(13))
-    assert(king.suits() == diamond)
-    assert(king._type() == "figure")
-    assert(king.rank() == "Rey")
+    assert(king.getValue == 10)
+    assert(king.getOrder == Set(13))
+    assert(king.getSuits == diamond)
+    assert(king.get_Type == "figure")
+    assert(king.getRank == "Rey")
   }
 }

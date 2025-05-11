@@ -1,19 +1,19 @@
 package model
 
-import model.Tarea_1.PlayableCards.{Ace, J, K, Q, Ten, Two, Three, Four, Five, Six, Seven}
+import model.Tarea_1.PlayableCards.{Ace, Five, Four, ICards, J, K, Q, Seven, Six, Ten, Three, Two}
 import model.Tarea_1.PokerCombinations.Evaluator
-import model.Tarea_1.Suits.{Diamond, Heart, Spade, Club}
+import model.Tarea_1.Suits.{Club, Diamond, Heart, Spade}
 import munit.FunSuite
 
 class CombinationsTest extends FunSuite{
   //not much to coment but every single poker combination tested using evaluator to see the hierarchy
   test("StraightFlush") {
-    val cards = Set(
-      new Ace(new Heart),
-      new K(new Heart),
-      new Q(new Heart),
-      new J(new Heart),
-      new Ten(new Heart)
+    val cards: Set[ICards] = Set(
+      new Ace(Heart),
+      new K(Heart),
+      new Q(Heart),
+      new J(Heart),
+      new Ten(Heart)
     )
     val evaluator = new Evaluator()
     val result = evaluator.evaluate(cards)
@@ -22,12 +22,12 @@ class CombinationsTest extends FunSuite{
   }
 
   test("FourOfAKind") {
-    val cards = Set(
-      new Ace(new Heart),
-      new Ace(new Diamond),
-      new Ace(new Spade),
-      new Ace(new Club),
-      new K(new Heart)
+    val cards: Set[ICards] = Set(
+      new Ace(Heart),
+      new Ace(Diamond),
+      new Ace(Spade),
+      new Ace(Club),
+      new K(Heart)
     )
     val evaluator = new Evaluator()
     val result = evaluator.evaluate(cards)
@@ -36,12 +36,12 @@ class CombinationsTest extends FunSuite{
   }
 
   test("FullHouse") {
-    val cards = Set(
-      new Ace(new Heart),
-      new Ace(new Diamond),
-      new Ace(new Spade),
-      new K(new Heart),
-      new K(new Diamond)
+    val cards: Set[ICards] = Set(
+      new Ace(Heart),
+      new Ace(Diamond),
+      new Ace(Spade),
+      new K(Heart),
+      new K(Diamond)
     )
     val evaluator = new Evaluator()
     val result = evaluator.evaluate(cards)
@@ -50,12 +50,12 @@ class CombinationsTest extends FunSuite{
   }
 
   test("Flush") {
-    val cards = Set(
-      new Ace(new Heart),
-      new Five(new Heart),
-      new Two(new Heart),
-      new J(new Heart),
-      new Seven(new Heart)
+    val cards: Set[ICards] = Set(
+      new Ace(Heart),
+      new Five(Heart),
+      new Two(Heart),
+      new J(Heart),
+      new Seven(Heart)
     )
     val evaluator = new Evaluator()
     val result = evaluator.evaluate(cards)
@@ -64,12 +64,12 @@ class CombinationsTest extends FunSuite{
   }
 
   test("Straight") {
-    val cards = Set(
-      new Ace(new Heart),
-      new Two(new Diamond),
-      new Three(new Spade),
-      new Four(new Club),
-      new Five(new Heart)
+    val cards: Set[ICards] = Set(
+      new Ace(Heart),
+      new Two(Diamond),
+      new Three(Spade),
+      new Four(Club),
+      new Five(Heart)
     )
     val evaluator = new Evaluator()
     val result = evaluator.evaluate(cards)
@@ -78,12 +78,12 @@ class CombinationsTest extends FunSuite{
   }
 
   test("ThreeOfAKind") {
-    val cards = Set(
-      new Ace(new Heart),
-      new Ace(new Diamond),
-      new Ace(new Spade),
-      new K(new Club),
-      new Q(new Heart)
+    val cards: Set[ICards] = Set(
+      new Ace(Heart),
+      new Ace(Diamond),
+      new Ace(Spade),
+      new K(Club),
+      new Q(Heart)
     )
     val evaluator = new Evaluator()
     val result = evaluator.evaluate(cards)
@@ -92,12 +92,12 @@ class CombinationsTest extends FunSuite{
   }
 
   test("TwoPair") {
-    val cards = Set(
-      new Ace(new Heart),
-      new Ace(new Diamond),
-      new K(new Spade),
-      new K(new Club),
-      new Q(new Heart)
+    val cards: Set[ICards] = Set(
+      new Ace(Heart),
+      new Ace(Diamond),
+      new K(Spade),
+      new K(Club),
+      new Q(Heart)
     )
     val evaluator = new Evaluator()
     val result = evaluator.evaluate(cards)
@@ -106,12 +106,12 @@ class CombinationsTest extends FunSuite{
   }
 
   test("Pair") {
-    val cards = Set(
-      new Ace(new Heart),
-      new Ace(new Diamond),
-      new K(new Spade),
-      new Q(new Club),
-      new J(new Heart)
+    val cards: Set[ICards] = Set(
+      new Ace(Heart),
+      new Ace(Diamond),
+      new K(Spade),
+      new Q(Club),
+      new J(Heart)
     )
     val evaluator = new Evaluator()
     val result = evaluator.evaluate(cards)
@@ -120,12 +120,12 @@ class CombinationsTest extends FunSuite{
   }
 
   test("HighCard") {
-    val cards = Set(
-      new Ace(new Heart),
-      new Seven(new Diamond),
-      new Six(new Spade),
-      new Two(new Club),
-      new Ten(new Heart)
+    val cards: Set[ICards] = Set(
+      new Ace(Heart),
+      new Seven(Diamond),
+      new Six(Spade),
+      new Two(Club),
+      new Ten(Heart)
     )
     val evaluator = new Evaluator()
     val result = evaluator.evaluate(cards)

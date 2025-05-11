@@ -10,12 +10,12 @@ class FourOfAKind extends ICombinations{
       return None
     }
     //auxiliary values (cards ordered by order and mutable map that will add the orders of cards)
-    val ordered = cards.toList.sortBy(card => card.order().max)
+    val ordered = cards.toList.sortBy(card => card.getOrder.max)
     val counts = scala.collection.mutable.Map[Int, Int]()
     
     //adding the orders in the mutable map
     for (card <- ordered) {
-      val value = card.order().max
+      val value = card.getOrder.max
       if (counts.contains(value)) {
         counts(value) += 1
       } else {

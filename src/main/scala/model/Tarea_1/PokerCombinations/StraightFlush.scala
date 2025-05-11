@@ -11,17 +11,17 @@ class StraightFlush extends ICombinations{
     }
 
     //look if are the same suit
-    val firstSuit = cards.head.suits().suit
+    val firstSuit = cards.head.getSuits
 
     for (card <- cards){
-      if (card.suits().suit != firstSuit){
+      if (card.getSuits != firstSuit){
         return None
       }
     }
 
     //ace adjust with auxiliary values
-    val orderedCards = cards.toList.sortBy(card => card.order().max)
-    val orderedValues = orderedCards.map(_.order().max).sorted
+    val orderedCards = cards.toList.sortBy(card => card.getOrder.max)
+    val orderedValues = orderedCards.map(_.getOrder.max).sorted
     val acejustedValues = {
       if (orderedValues == List(2,3,4,5,14))
         List(1,2,3,4,5)

@@ -7,7 +7,7 @@ class Even_Steven extends IJokers{
   def effect(playedCards: Set[ICards], baseScore: IScore): IScore ={
     var pairs = 0 //pair counter
     for(card <- playedCards){
-      if(card._type() == "pair"){
+      if(card.get_Type == "pair"){
         pairs+=1 //for every pair card in playedCards, the count add 1
       }
     }

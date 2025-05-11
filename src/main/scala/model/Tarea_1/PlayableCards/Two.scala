@@ -8,4 +8,3 @@ class Two(override protected val suit: ISuits) extends AbstractCards(suit){
   protected val _type: String = "pair"
   protected val rank: String = "Dos"
 }
- 

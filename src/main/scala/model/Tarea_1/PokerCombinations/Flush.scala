@@ -11,10 +11,10 @@ class Flush extends ICombinations {
     }
 
     //if are not same suit, cant be a flush
-    val firstSuit = cards.head.suits().suit
+    val firstSuit = cards.head.getSuits
 
     for (card <- cards) {
-      if (card.suits().suit != firstSuit) {
+      if (card.getSuits != firstSuit) {
         return None
       }
     }

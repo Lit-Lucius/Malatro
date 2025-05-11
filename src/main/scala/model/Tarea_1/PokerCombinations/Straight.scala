@@ -10,8 +10,8 @@ class Straight extends ICombinations{
       return None
     }
     //ace adjust whit auxiliary values
-    val orderedCards = cards.toList.sortBy(card => card.order().max)
-    val orderedValues = orderedCards.map(_.order().max)
+    val orderedCards = cards.toList.sortBy(card => card.getOrder.max)
+    val orderedValues = orderedCards.map(_.getOrder.max)
     val acejustedValues = {
       if (orderedValues == List(2, 3, 4, 5, 14))
         List(1, 2, 3, 4, 5)

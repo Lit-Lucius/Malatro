@@ -10,7 +10,7 @@ class HandTest extends FunSuite{
   //testing every function in hand
   test("Add cards to hand") {
     val hand = new Hand(Set(), Set())
-    val ace = new Ace(new Heart())
+    val ace = new Ace(Heart)
     hand.addCards(ace)
 
     assert(hand.cards.contains(ace))
@@ -28,8 +28,8 @@ class HandTest extends FunSuite{
   }
 
   test("Play hand") {
-    val ace = new Ace(new Spade())
-    val two = new Two(new Club())
+    val ace = new Ace(Spade)
+    val two = new Two(Club)
     val hand = new Hand(Set(ace, two), Set())
 
     hand.playedHand(Set(ace))
@@ -38,8 +38,8 @@ class HandTest extends FunSuite{
   }
 
   test("Discard cards") {
-    val king = new K(new Diamond())
-    val queen = new Q(new Diamond())
+    val king = new K(Diamond)
+    val queen = new Q(Diamond)
     val hand = new Hand(Set(king, queen), Set())
 
     hand.discard(Set(king))
