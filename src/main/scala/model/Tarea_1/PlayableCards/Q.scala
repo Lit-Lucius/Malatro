@@ -2,15 +2,10 @@ package model.Tarea_1.PlayableCards
 
 import model.Tarea_1.Suits.ISuits
 
-class Q(val suit: ISuits) extends ICards{
-  def value(): Int = 10
-
-  def order(): Set[Int] = Set(12)
-
-  def suits(): ISuits = suit
-  
-  def _type(): String = "figure"
-  
-  def rank(): String = "Reina"
+class Q(override protected val suit: ISuits) extends AbstractCards(suit) {
+  protected val value: Int = 10
+  protected val order: Set[Int] = Set(12)
+  protected val _type: String = "figure"
+  protected val rank: String = "Reina"
 }
 
