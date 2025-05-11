@@ -17,8 +17,8 @@ class CombinationsTest extends FunSuite{
     )
     val evaluator = new Evaluator()
     val result = evaluator.evaluate(cards)
-    assert(result.get.Chips() == 100)
-    assert(result.get.Multiplier() == 8)
+    assert(result.get.getChips == 100)
+    assert(result.get.getMultiplier == 8)
   }
 
   test("FourOfAKind") {
@@ -31,8 +31,8 @@ class CombinationsTest extends FunSuite{
     )
     val evaluator = new Evaluator()
     val result = evaluator.evaluate(cards)
-    assert(result.get.Chips() == 60)
-    assert(result.get.Multiplier() == 7)
+    assert(result.get.getChips == 60)
+    assert(result.get.getMultiplier == 7)
   }
 
   test("FullHouse") {
@@ -45,8 +45,8 @@ class CombinationsTest extends FunSuite{
     )
     val evaluator = new Evaluator()
     val result = evaluator.evaluate(cards)
-    assert(result.get.Chips() == 40)
-    assert(result.get.Multiplier() == 4)
+    assert(result.get.getChips == 40)
+    assert(result.get.getMultiplier == 4)
   }
 
   test("Flush") {
@@ -59,8 +59,8 @@ class CombinationsTest extends FunSuite{
     )
     val evaluator = new Evaluator()
     val result = evaluator.evaluate(cards)
-    assert(result.get.Chips() == 35)
-    assert(result.get.Multiplier() == 4)
+    assert(result.get.getChips == 35)
+    assert(result.get.getMultiplier == 4)
   }
 
   test("Straight") {
@@ -73,8 +73,8 @@ class CombinationsTest extends FunSuite{
     )
     val evaluator = new Evaluator()
     val result = evaluator.evaluate(cards)
-    assert(result.get.Chips() == 30)
-    assert(result.get.Multiplier() == 4)
+    assert(result.get.getChips == 30)
+    assert(result.get.getMultiplier == 4)
   }
 
   test("ThreeOfAKind") {
@@ -87,8 +87,8 @@ class CombinationsTest extends FunSuite{
     )
     val evaluator = new Evaluator()
     val result = evaluator.evaluate(cards)
-    assert(result.get.Chips() == 30)
-    assert(result.get.Multiplier() == 3)
+    assert(result.get.getChips == 30)
+    assert(result.get.getMultiplier == 3)
   }
 
   test("TwoPair") {
@@ -101,8 +101,8 @@ class CombinationsTest extends FunSuite{
     )
     val evaluator = new Evaluator()
     val result = evaluator.evaluate(cards)
-    assert(result.get.Chips() == 20)
-    assert(result.get.Multiplier() == 2)
+    assert(result.get.getChips == 20)
+    assert(result.get.getMultiplier == 2)
   }
 
   test("Pair") {
@@ -115,8 +115,8 @@ class CombinationsTest extends FunSuite{
     )
     val evaluator = new Evaluator()
     val result = evaluator.evaluate(cards)
-    assert(result.get.Chips() == 10)
-    assert(result.get.Multiplier() == 2)
+    assert(result.get.getChips == 10)
+    assert(result.get.getMultiplier == 2)
   }
 
   test("HighCard") {
@@ -129,7 +129,7 @@ class CombinationsTest extends FunSuite{
     )
     val evaluator = new Evaluator()
     val result = evaluator.evaluate(cards)
-    assert(result.get.Chips() == 5)
-    assert(result.get.Multiplier() == 1)
+    assert(result.get.getChips == 5)
+    assert(result.get.getMultiplier == 1)
   }
 }

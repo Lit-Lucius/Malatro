@@ -5,9 +5,9 @@ import model.Tarea_1.PlayableCards.ICards
 
 class Hand(private var currentCards: Set[ICards], private var currentJokers: Set[IJokers]) extends IHand{
   //cards in hand
-  def cards: Set[ICards] = currentCards
+  def getCards: Set[ICards] = currentCards
   //jokers in hand
-  def jokers: Set[IJokers] = currentJokers
+  def getJokers: Set[IJokers] = currentJokers
   //cards you want to play
   def playedHand(toPlay: Set[ICards]): Unit ={
     currentCards = currentCards -- toPlay

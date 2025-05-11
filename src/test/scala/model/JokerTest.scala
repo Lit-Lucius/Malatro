@@ -20,8 +20,8 @@ class JokerTest extends FunSuite{
     val joker = new Devious_Joker()
     val result = joker.effect(straightCards, baseScore)
 
-    assert(result.Chips() == 200)
-    assert(result.Multiplier() == 1)
+    assert(result.getChips == 200)
+    assert(result.getMultiplier == 1)
   }
 
   test("Even_Steven") {
@@ -33,8 +33,8 @@ class JokerTest extends FunSuite{
     val joker = new Even_Steven()
     val result = joker.effect(cards, baseScore)
 
-    assert(result.Multiplier() == 9)
-    assert(result.Chips() == 100)
+    assert(result.getMultiplier == 9)
+    assert(result.getChips == 100)
   }
 
   test("Greedy_Joker") {
@@ -46,8 +46,8 @@ class JokerTest extends FunSuite{
     val joker = new Greedy_Joker()
     val result = joker.effect(cards, baseScore)
 
-    assert(result.Multiplier() == 7)
-    assert(result.Chips() == 100)
+    assert(result.getMultiplier == 7)
+    assert(result.getChips == 100)
   }
 
   test("Scary_Face") {
@@ -59,7 +59,7 @@ class JokerTest extends FunSuite{
     val joker = new Scary_Face()
     val result = joker.effect(cards, baseScore)
 
-    assert(result.Chips() == 160)
-    assert(result.Multiplier() == 1)
+    assert(result.getChips == 160)
+    assert(result.getMultiplier == 1)
   }
 }

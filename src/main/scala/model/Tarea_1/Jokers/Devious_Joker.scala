@@ -9,10 +9,10 @@ class Devious_Joker extends IJokers{
     //if straight is true, the jokers add the bonus
     val straight = new Straight()
     if (straight.evaluate(playedCards).isDefined){
-      new Score(baseScore.Chips() + 100, baseScore.Multiplier())
+      new Score(baseScore.getChips + 100, baseScore.getMultiplier)
     }
     else{
-      new Score(baseScore.Chips(), baseScore.Multiplier())
+      new Score(baseScore.getChips, baseScore.getMultiplier)
     }
   }
 }

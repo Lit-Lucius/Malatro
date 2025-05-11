@@ -11,6 +11,6 @@ class Even_Steven extends IJokers{
         pairs+=1 //for every pair card in playedCards, the count add 1
       }
     }
-    new Score(baseScore.Chips(), baseScore.Multiplier() + (pairs*4))
+    new Score(baseScore.getChips, baseScore.getMultiplier + (pairs*4))
   }
 }

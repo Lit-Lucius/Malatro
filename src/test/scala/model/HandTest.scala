@@ -13,7 +13,7 @@ class HandTest extends FunSuite{
     val ace = new Ace(Heart)
     hand.addCards(ace)
 
-    assert(hand.cards.contains(ace))
+    assert(hand.getCards.contains(ace))
   }
 
   test("Add and remove jokers") {
@@ -21,10 +21,10 @@ class HandTest extends FunSuite{
     val joker = new Devious_Joker()
     hand.addJokers(joker)
 
-    assert(hand.jokers.contains(joker))
+    assert(hand.getJokers.contains(joker))
 
     hand.removeJokers(joker)
-    assert(!hand.jokers.contains(joker))
+    assert(!hand.getJokers.contains(joker))
   }
 
   test("Play hand") {
@@ -33,8 +33,8 @@ class HandTest extends FunSuite{
     val hand = new Hand(Set(ace, two), Set())
 
     hand.playedHand(Set(ace))
-    assert(!hand.cards.contains(ace))
-    assert(hand.cards.contains(two))
+    assert(!hand.getCards.contains(ace))
+    assert(hand.getCards.contains(two))
   }
 
   test("Discard cards") {
@@ -43,7 +43,7 @@ class HandTest extends FunSuite{
     val hand = new Hand(Set(king, queen), Set())
 
     hand.discard(Set(king))
-    assert(!hand.cards.contains(king))
-    assert(hand.cards.contains(queen))
+    assert(!hand.getCards.contains(king))
+    assert(hand.getCards.contains(queen))
   }
 }

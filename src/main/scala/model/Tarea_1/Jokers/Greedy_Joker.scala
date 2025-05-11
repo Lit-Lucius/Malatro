@@ -13,6 +13,6 @@ class Greedy_Joker extends IJokers{
       }
     }
     val multiplier = 3 * count
-    new Score(baseScore.Chips(), baseScore.Multiplier() + multiplier)
+    new Score(baseScore.getChips, baseScore.getMultiplier + multiplier)
   }
 }

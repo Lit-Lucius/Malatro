@@ -4,8 +4,8 @@ import model.Tarea_1.Jokers.IJokers
 import model.Tarea_1.PlayableCards.ICards
 
 trait IHand {
-  def cards: Set[ICards]
-  def jokers: Set[IJokers]
+  def getCards: Set[ICards]
+  def getJokers: Set[IJokers]
   def playedHand(toPlay: Set[ICards]): Unit
   def discard(toDiscard: Set[ICards]): Unit
   def addCards(card:ICards): Unit

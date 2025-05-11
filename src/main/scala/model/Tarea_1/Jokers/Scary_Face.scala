@@ -11,6 +11,6 @@ class Scary_Face extends IJokers{
         figures+=1 //for every figure in playedCards, the count add 1
       }
     }
-    new Score(baseScore.Chips() + (figures * 30), baseScore.Multiplier())
+    new Score(baseScore.getChips + (figures * 30), baseScore.getMultiplier)
   }
 }
