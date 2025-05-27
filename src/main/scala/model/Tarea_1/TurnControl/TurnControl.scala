@@ -45,5 +45,6 @@ class TurnControl extends ITurnControl{
   def reset(): Unit={
     plays = 0
     discards = 0
-  }
+  } 
+  
 }
