@@ -1,6 +1,5 @@
 package model.Tarea_1.TurnControl
 
-//for future 
 class TurnControl extends ITurnControl{
   private val maxPlays: Int = 3
   private val maxDiscards: Int = 3
