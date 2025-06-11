@@ -15,4 +15,8 @@ class Devious_Joker extends IJokers{
       new Score(baseScore.getChips, baseScore.getMultiplier)
     }
   }
+
+  def applyToScore(score: IScore, playedCards: Set[ICards]): IScore = {
+    effect(playedCards, score)
+  }
 }

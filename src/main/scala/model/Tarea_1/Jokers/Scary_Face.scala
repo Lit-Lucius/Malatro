@@ -13,4 +13,8 @@ class Scary_Face extends IJokers{
     }
     new Score(baseScore.getChips + (figures * 30), baseScore.getMultiplier)
   }
+
+  def applyToScore(score: IScore, playedCards: Set[ICards]): IScore = {
+    effect(playedCards, score)
+  }
 }

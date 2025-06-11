@@ -1,5 +1,6 @@
 package model.Tarea_1.PokerCombinations
 
+import model.Tarea_1.Jokers.IJokers
 import model.Tarea_1.PlayableCards.ICards
 import model.Tarea_1.Score.{IScore, Score}
 
@@ -10,6 +11,10 @@ class HighCard extends ICombinations{
     val highest = ordered.last.getOrder.max //future use
 
     Some(Score(5, 1)) 
+  }
+
+  def applyScore(score: IScore, joker: IJokers, playedCards: Set[ICards]): IScore = {
+    joker.applyToScore(score, playedCards)
   }
 }
 

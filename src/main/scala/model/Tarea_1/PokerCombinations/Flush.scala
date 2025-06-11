@@ -1,5 +1,6 @@
 package model.Tarea_1.PokerCombinations
 
+import model.Tarea_1.Jokers.IJokers
 import model.Tarea_1.PlayableCards.ICards
 import model.Tarea_1.Score.{IScore, Score}
 
@@ -20,5 +21,9 @@ class Flush extends ICombinations {
     }
     // if pass every "if", assigns the score
     Some(Score(35, 4))
+  }
+
+  def applyScore(score: IScore, joker: IJokers, playedCards: Set[ICards]): IScore = {
+    joker.applyToScore(score, playedCards)
   }
 }

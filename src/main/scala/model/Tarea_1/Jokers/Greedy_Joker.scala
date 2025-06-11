@@ -15,4 +15,8 @@ class Greedy_Joker extends IJokers{
     val multiplier = 3 * count
     new Score(baseScore.getChips, baseScore.getMultiplier + multiplier)
   }
+
+  def applyToScore(score: IScore, playedCards: Set[ICards]): IScore = {
+    effect(playedCards, score)
+  }
 }

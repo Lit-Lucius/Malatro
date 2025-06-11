@@ -13,4 +13,8 @@ class Even_Steven extends IJokers{
     }
     new Score(baseScore.getChips, baseScore.getMultiplier + (pairs*4))
   }
+
+  def applyToScore(score: IScore, playedCards: Set[ICards]): IScore = {
+    effect(playedCards, score)
+  }
 }
