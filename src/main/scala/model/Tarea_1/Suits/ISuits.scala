@@ -7,5 +7,5 @@ import model.Tarea_1.Score.IScore
 trait ISuits {
   def getSuit: String
 
-  def applyScore(score: IScore, joker: IJokers, playedCards: Set[ICards]): IScore
+  def applyToScore(score: IScore, joker: IJokers, playedCards: Set[ICards]): IScore
 }

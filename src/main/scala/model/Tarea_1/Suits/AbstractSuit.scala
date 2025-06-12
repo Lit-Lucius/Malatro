@@ -8,7 +8,7 @@ abstract class AbstractSuit extends ISuits {
   protected val suit: String
   def getSuit: String = suit
 
-  def applyScore(score: IScore, joker: IJokers, playedCards: Set[ICards]): IScore = {
+  def applyToScore(score: IScore, joker: IJokers, playedCards: Set[ICards]): IScore = {
     joker.applyToScore(score, playedCards)
   }
 }

@@ -18,11 +18,15 @@ class Evaluator {
     new HighCard()
   )
 
-  def evaluate(cards: Set[ICards]): Option[IScore] = {
-    //for evaluate for every poker combination and return the first one that satisfy the combination (by hierarchy)
-    for (evaluator <- handEvaluators) {
-      val score = evaluator.evaluate(cards)
-      if (score.isDefined) return score
+  def evaluate(cards: Set[ICards]): Option[(IScore, ICombinations)] = {
+   var i = 0
+    while (i < handEvaluators.length){
+      val combination = handEvaluators(i)
+      val scoreComb = combination.evaluate(cards)
+      if (scoreComb.isDefined) {
+        return Some((scoreComb.get, combination))
+      }
+      i += 1
     }
     None
   }
