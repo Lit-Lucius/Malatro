@@ -19,4 +19,17 @@ class Score(private val chips: Int , private val mult: Int) extends IScore{
   def applyScore(suit: ISuits, joker: IJokers, playedCards: Set[ICards]): IScore = {
     suit.applyScore(this, joker, playedCards)
   }
+  def applyScore(cards: ICards, jokers: List[IJokers]): IScore = {
+    var currentScore: IScore = this
+    var i = 0
+
+    while (i < jokers.length) {
+      val joker = jokers(i)
+      currentScore = cards.getRank.applyToScore(currentScore, joker, Set(cards))
+      currentScore = cards.getSuits.applyScore(currentScore, joker, Set(cards))
+      i += 1
+    }
+    
+    currentScore
+  }
 }

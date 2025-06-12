@@ -13,5 +13,5 @@ abstract class AbstractCards(protected val suit: ISuits, protected val rank: IRa
   def getOrder: Set[Int] = order
   def getSuits: ISuits = suit
   def get_Type: String = _type
-  def getRank: String = rank._rank
+  def getRank: IRank = rank
 }
