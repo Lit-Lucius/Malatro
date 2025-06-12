@@ -28,7 +28,7 @@ val heart = Heart
     assert(ace.getOrder == Set(1, 14))
     assert(ace.getSuits == diamond)
     assert(ace.get_Type == "impair")
-    assert(ace.getRank == "As")
+    assert(ace.getRank._rank == "As")
   }
 
   test("Two") {
@@ -36,7 +36,7 @@ val heart = Heart
     assert(two.getOrder == Set(2))
     assert(two.getSuits == heart)
     assert(two.get_Type == "pair")
-    assert(two.getRank == "Dos")
+    assert(two.getRank._rank == "Dos")
   }
 
   test("Three") {
@@ -44,7 +44,7 @@ val heart = Heart
     assert(three.getOrder == Set(3))
     assert(three.getSuits == diamond)
     assert(three.get_Type == "impair")
-    assert(three.getRank == "Tres")
+    assert(three.getRank._rank == "Tres")
   }
 
   test("Four") {
@@ -52,7 +52,7 @@ val heart = Heart
     assert(four.getOrder == Set(4))
     assert(four.getSuits == heart)
     assert(four.get_Type == "pair")
-    assert(four.getRank == "Cuatro")
+    assert(four.getRank._rank == "Cuatro")
   }
 
   test("Five") {
@@ -60,7 +60,7 @@ val heart = Heart
     assert(five.getOrder == Set(5))
     assert(five.getSuits == diamond)
     assert(five.get_Type == "impair")
-    assert(five.getRank == "Cinco")
+    assert(five.getRank._rank == "Cinco")
   }
 
   test("Six") {
@@ -68,7 +68,7 @@ val heart = Heart
     assert(six.getOrder == Set(6))
     assert(six.getSuits == heart)
     assert(six.get_Type == "pair")
-    assert(six.getRank == "Seis")
+    assert(six.getRank._rank == "Seis")
   }
 
   test("Seven") {
@@ -76,7 +76,7 @@ val heart = Heart
     assert(seven.getOrder == Set(7))
     assert(seven.getSuits == diamond)
     assert(seven.get_Type == "impair")
-    assert(seven.getRank == "Siete")
+    assert(seven.getRank._rank == "Siete")
   }
 
   test("Eight") {
@@ -84,7 +84,7 @@ val heart = Heart
     assert(eight.getOrder == Set(8))
     assert(eight.getSuits == heart)
     assert(eight.get_Type == "pair")
-    assert(eight.getRank == "Ocho")
+    assert(eight.getRank._rank == "Ocho")
   }
 
   test("Nine") {
@@ -92,7 +92,7 @@ val heart = Heart
     assert(nine.getOrder == Set(9))
     assert(nine.getSuits == diamond)
     assert(nine.get_Type == "impair")
-    assert(nine.getRank == "Nueve")
+    assert(nine.getRank._rank == "Nueve")
   }
 
   test("Ten") {
@@ -100,7 +100,7 @@ val heart = Heart
     assert(ten.getOrder == Set(10))
     assert(ten.getSuits == heart)
     assert(ten.get_Type == "pair")
-    assert(ten.getRank == "Diez")
+    assert(ten.getRank._rank == "Diez")
   }
 
   test("J") {
@@ -108,7 +108,7 @@ val heart = Heart
     assert(jack.getOrder == Set(11))
     assert(jack.getSuits == diamond)
     assert(jack.get_Type == "figure")
-    assert(jack.getRank == "Jota")
+    assert(jack.getRank._rank == "Jota")
   }
 
   test("Q") {
@@ -116,7 +116,7 @@ val heart = Heart
     assert(queen.getOrder == Set(12))
     assert(queen.getSuits == heart)
     assert(queen.get_Type == "figure")
-    assert(queen.getRank == "Reina")
+    assert(queen.getRank._rank == "Reina")
   }
 
   test("K") {
@@ -124,6 +124,6 @@ val heart = Heart
     assert(king.getOrder == Set(13))
     assert(king.getSuits == diamond)
     assert(king.get_Type == "figure")
-    assert(king.getRank == "Rey")
+    assert(king.getRank._rank == "Rey")
   }
 }

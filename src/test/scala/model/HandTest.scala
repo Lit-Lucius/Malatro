@@ -1,8 +1,9 @@
 package model
 
+import model.Tarea_1.Exceptions.{InvalidCardException, InvalidJokerException, MaxCardsException, MaxJokersException}
 import model.Tarea_1.Hand.Hand
-import model.Tarea_1.Jokers.Devious_Joker
-import model.Tarea_1.PlayableCards.{Ace, K, Q, Two}
+import model.Tarea_1.Jokers.{Devious_Joker, Even_Steven, Greedy_Joker}
+import model.Tarea_1.PlayableCards.{Ace, Eight, Five, Four, K, Nine, Q, Seven, Six, Three, Two}
 import model.Tarea_1.Suits.{Club, Diamond, Heart, Spade}
 import munit.FunSuite
 
@@ -45,5 +46,51 @@ class HandTest extends FunSuite{
     hand.discard(Set(king))
     assert(!hand.getCards.contains(king))
     assert(hand.getCards.contains(queen))
+  }
+
+  test("Can not add more then 8 cards") {
+    val hand = new Hand(Set(new Ace(Heart), new Two(Diamond), new Three(Club), new Four(Spade), new Five(Heart), new Six(Diamond), new Seven(Club), new Eight(Spade)), Set())
+
+    try {
+      hand.addCards(new Nine(Heart))
+    } catch {
+      case e : MaxCardsException => println("Can not add more cards")
+    }
+  }
+  
+  test("Can not add more jokers"){
+    val hand = new Hand(Set(), Set(new Devious_Joker(), new Even_Steven()))
+    try {
+      hand.addJokers(new Greedy_Joker())
+    } catch {
+      case e: MaxJokersException => println("Can not add more jokers")
+    }
+  }
+  
+  test("Can not remove jokers if you dont have it"){
+    val hand = new Hand(Set(), Set())
+    try {
+      hand.removeJokers(Devious_Joker())
+    } catch{
+      case e: InvalidJokerException => ("This joker is not in your hand")
+    }
+  }
+  
+  test("Can not play a card if you dont have it"){
+    val hand = new Hand(Set(new Ace(Heart), new Two(Diamond), new Three(Club), new Four(Spade), new Five(Heart), new Six(Diamond), new Seven(Club), new Eight(Spade)), Set())
+    try{
+      hand.playedHand(Set(new Nine(Diamond)))
+    } catch{
+      case e: InvalidCardException => ("This card is not in your hand")
+    }
+  }
+  
+  test("Can not discard a card if you dont have it") {
+    val hand = new Hand(Set(new Ace(Heart), new Two(Diamond), new Three(Club), new Four(Spade), new Five(Heart), new Six(Diamond), new Seven(Club), new Eight(Spade)), Set())
+    try {
+      hand.discard(Set(new Nine(Diamond)))
+    } catch {
+      case e: InvalidCardException => ("This card is not in your hand")
+    }
   }
 }

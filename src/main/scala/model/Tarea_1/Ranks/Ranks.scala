@@ -7,7 +7,7 @@ object Ranks {
   val Four = new Rank("Cuatro", 4, Set(4), "pair")
   val Five = new Rank("Cinco", 5, Set(5), "impair")
   val Six = new Rank("Seis", 6, Set(6), "pair")
-  val Seven = new Rank("Siete", 7, Set(7), "pair")
+  val Seven = new Rank("Siete", 7, Set(7), "impair")
   val Eight = new Rank("Ocho", 8, Set(8), "pair")
   val Nine = new Rank("Nueve", 9, Set(9), "impair")
   val Ten = new Rank("Diez", 10, Set(10), "pair")
