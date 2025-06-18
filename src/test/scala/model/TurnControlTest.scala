@@ -3,7 +3,7 @@ package model
 import model.Tarea_1.TurnControl.TurnControl
 import munit.FunSuite
 import model.Tarea_1.Exceptions
-import model.Tarea_1.Exceptions.{MinCardsToDiscardException, MinCardsToPlayException}
+import model.Tarea_1.Exceptions.{InvalidIndToDiscardException, InvalidIndToPlayException, MaxCardsToDiscardException, MaxCardsToPlayException, MinCardsToDiscardException, MinCardsToPlayException}
 
 class TurnControlTest extends FunSuite{
   //testing turn control 
@@ -58,6 +58,24 @@ class TurnControlTest extends FunSuite{
     }
   }
 
+  test("indToPlay max cards") {
+    val tc = new TurnControl()
+    try {
+      tc.indToPlay(List(0, 1, 2, 3, 4), 6)
+    } catch {
+      case e: MaxCardsToPlayException => ("Can not play more than 5 cards")
+    }
+  }
+
+  test("indToPlay invalid index") {
+    val tc = new TurnControl()
+    try {
+      tc.indToPlay(List(0, 2, 7), 5)
+    } catch {
+      case e: InvalidIndToPlayException => ("Index out of range")
+    }
+  }
+
   test("indToDiscard min cards") {
     val tc = new TurnControl()
     try {
@@ -67,4 +85,21 @@ class TurnControlTest extends FunSuite{
     }
   }
 
+  test("indToDiscard more than 5 cards") {
+    val tc = new TurnControl()
+    try {
+      tc.indToDiscard(List(0, 1, 2, 3, 4), 6)
+    } catch {
+      case e: MaxCardsToDiscardException => ("Can not discard more than 5 cards")
+    }
+  }
+
+  test("indToDiscard invalid index") {
+    val tc = new TurnControl()
+    try {
+      tc.indToDiscard(List(0, -1, 3), 3)
+    } catch {
+      case e: InvalidIndToDiscardException => ("Index out of range")
+    }
+  }
 }

@@ -6,7 +6,6 @@ import model.Tarea_1.Score.IScore
 class Evaluator {
 
   private val handEvaluators = List(
-    // the order of hierarchy
     new StraightFlush(),
     new FourOfAKind(),
     new FullHouse(),

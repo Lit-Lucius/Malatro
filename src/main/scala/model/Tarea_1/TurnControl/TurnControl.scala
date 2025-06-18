@@ -58,7 +58,7 @@ class TurnControl extends ITurnControl{
     if(indices.isEmpty){
       throw new MinCardsToPlayException("Can not play less than 1 card.")
     }
-    if(indices.length > 5){
+    if(indices.length >= 5){
       throw new MaxCardsToPlayException("Can not play more than 5 cards.")
     }
     for(i <- indices){
@@ -72,7 +72,7 @@ class TurnControl extends ITurnControl{
     if(indices.isEmpty){
       throw new MinCardsToDiscardException("Can not discard less than 1 card.")
     }
-    if(indices.size > 5){
+    if(indices.size >= 5){
       throw new MaxCardsToDiscardException("Can not discard more than 5 cards.")
     }
     for(i <- indices){

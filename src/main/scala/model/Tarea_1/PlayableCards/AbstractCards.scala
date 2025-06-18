@@ -8,7 +8,6 @@ abstract class AbstractCards(protected val suit: ISuits, protected val rank: IRa
   protected val order: Set[Int] = rank.order
   protected val _type: String = rank._type
   
-  //getters
   def getValue: Int = value
   def getOrder: Set[Int] = order
   def getSuits: ISuits = suit
