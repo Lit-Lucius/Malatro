@@ -1,10 +1,10 @@
 package model
 
 import model.Tarea_1.Jokers.{Devious_Joker, Even_Steven}
-import model.Tarea_1.PlayableCards.{Five, Four, ICards, Six, Three, Two}
+import model.Tarea_1.PlayableCards.{Eight, Five, Four, ICards, J, Nine, Seven, Six, Ten, Three, Two}
 import model.Tarea_1.PokerCombinations.Flush
-import model.Tarea_1.Score.Score
-import model.Tarea_1.Suits.Club
+import model.Tarea_1.Score.{FinalScoreCalculator, Score}
+import model.Tarea_1.Suits.{Club, Diamond, Heart, Spade}
 import munit.FunSuite
 
 class ScoreTest extends FunSuite{
@@ -55,4 +55,68 @@ class ScoreTest extends FunSuite{
     val newScore = score.applyScore(card, jokers, Set(card))
     assertEquals(newScore.getChips, 50)
   }
+
+  test("FinalScoreCalculator: without combination (high  card)") {
+    val calculator = new FinalScoreCalculator()
+    val cards: Set[ICards] = Set(
+      new Two(Club),
+      new Four(Heart),
+      new Seven(Spade),
+      new Nine(Diamond),
+      new J(Club)
+    )
+    val result = calculator.calculateFinalScore(cards, List())
+    assertEquals(result.getChips, 37)
+    assertEquals(result.getMultiplier, 1)
+  }
+
+  test("FinalScoreCalculator: combination Flush") {
+    val calculator = new FinalScoreCalculator()
+    val cards: Set[ICards] = Set(
+      new Two(Club),
+      new Four(Club),
+      new Six(Club),
+      new Eight(Club),
+      new Ten(Club)
+    )
+    val result = calculator.calculateFinalScore(cards, List())
+    assertEquals(result.getChips, 65)
+    assertEquals(result.getMultiplier, 4)
+  }
+
+  test("FinalScoreCalculator: Flush + Even_Steven joker with only pair cards") {
+    val calculator = new FinalScoreCalculator()
+    val cards: Set[ICards] = Set(
+      new Two(Club),
+      new Four(Club),
+      new Six(Club),
+      new Eight(Club),
+      new Ten(Club)
+    )
+    val joker = new Even_Steven()
+    val result = calculator.calculateFinalScore(cards, List(joker))
+
+    assertEquals(result.getChips, 65)
+    assertEquals(result.getMultiplier, 24)
+  }
+
+  test("FinalScoreCalculator: dos jokers aplicados correctamente") {
+    val calculator = new FinalScoreCalculator()
+    val cards: Set[ICards] = Set(
+      new Two(Club),
+      new Four(Club),
+      new Six(Club),
+      new Eight(Club),
+      new Ten(Club)
+    )
+    val jokers = List(new Devious_Joker(), new Even_Steven())
+
+    val finalScore = calculator.calculateFinalScore(cards, jokers)
+
+    assertEquals(finalScore.getChips, 65)
+    assertEquals(finalScore.getMultiplier, 24)
+  }
+
+
+
 }

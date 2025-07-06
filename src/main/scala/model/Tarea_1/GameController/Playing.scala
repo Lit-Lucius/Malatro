@@ -1,83 +1,73 @@
 package model.Tarea_1.GameController
 
-import model.Tarea_1.PlayableCards.ICards
-import model.Tarea_1.TurnControl.TurnControl
-import model.Tarea_1.Score.FinalScoreCalculator
 import model.Tarea_1.Jokers.IJokers
+import model.Tarea_1.PlayableCards.ICards
+import model.Tarea_1.Score.FinalScoreCalculator
+import model.Tarea_1.TurnControl.TurnControl
 
 class Playing(controller: GameController) extends GameState {
-  
   private val turnControl = new TurnControl()
-  
-  private var currentCards: Set[ICards] = Set.empty
-  private var currentJokers: List[IJokers] = List.empty
+  private val scoreCalculator = new FinalScoreCalculator()
+
+  override def startGame(): Unit = println("Ya está en juego, no puedes iniciar")
 
   override def playCards(cards: Set[ICards]): Unit = {
     try {
       if (!turnControl.CanPlayMore) {
-        println("No puedes jugar más cartas en esta partida")
+        println("No puedes jugar mas cartas, la partida esta finalizada")
         controller.endGame()
         return
       }
       
-      if (!cards.subsetOf(currentCards)) {
-        println("Algunas cartas a jugar no están en la mano actual")
-        return
+      val handCards = controller.getHand.getCards
+      cards.foreach { c =>
+        if (!handCards.contains(c))
+          throw new Exception("Carta a jugar no esta en la mano")
       }
       
-      currentCards = currentCards -- cards
-      
+      controller.getHand.playedHand(cards)
       turnControl.newPlay()
       
-      val score = FinalScoreCalculator.calculateFinalScore(cards, currentJokers)
-      println(s"Jugaste cartas: $cards. Puntaje obtenido: Chips=${score.getChips}, Multiplicador=${score.getMultiplier}")
-      
+      val jokers = controller.getHand.getJokers.toList
+      val score = scoreCalculator.calculateFinalScore(cards, jokers)
+
+      println(s"Jugaste cartas: $cards con puntaje: Chips=${score.getChips}, Multiplicador=${score.getMultiplier}")
+
       if (!turnControl.CanPlayMore) {
-        println("Se acabaron tus jugadas disponibles. Fin del juego")
+        println("No quedan jugadas, la partida termina")
         controller.endGame()
       }
-
     } catch {
-      case ex: Exception =>
-        println(s"Error al jugar cartas: ${ex.getMessage}")
+      case e: Exception => println(s"Error jugando cartas: ${e.getMessage}")
     }
   }
 
   override def discardCards(cards: Set[ICards]): Unit = {
     try {
       if (!turnControl.CanDiscardMore) {
-        println("No puedes descartar más cartas en esta partida")
+        println("No puedes descartar mas cartas")
         return
       }
-      if (!cards.subsetOf(currentCards)) {
-        println("Algunas cartas a descartar no están en la mano actual")
-        return
-      }
-      
-      currentCards = currentCards -- cards
-      
-      turnControl.newDiscard()
 
-      println(s"Descarte realizado: $cards")
+      val handCards = controller.getHand.getCards
+      cards.foreach { c =>
+        if (!handCards.contains(c))
+          throw new Exception("Carta a descartar no está en la mano")
+      }
+
+      controller.getHand.discard(cards)
+      turnControl.newDiscard()
+      println(s"Descartaste cartas: $cards")
 
     } catch {
-      case ex: Exception =>
-        println(s"Error al descartar cartas: ${ex.getMessage}")
+      case e: Exception => println(s"Error descartando cartas: ${e.getMessage}")
     }
   }
 
-  override def startGame(): Unit = println("El juego ya está en curso")
-
   override def endGame(): Unit = {
-    println("Terminando la partida")
+    println("La partida terminó")
     controller.state = new GameOver(controller)
   }
-  
-  def setHand(cards: Set[ICards], jokers: List[IJokers]): Unit = {
-    currentCards = cards
-    currentJokers = jokers
-  }
-
-  def getHand: (Set[ICards], List[IJokers]) = (currentCards, currentJokers)
 }
+
 

@@ -42,5 +42,7 @@ class Pair extends ICombinations{
   def applyScore(score: IScore, joker: IJokers, playedCards: Set[ICards]): IScore = {
     joker.applyToScore(score, playedCards)
   }
+  
+  
 }
 

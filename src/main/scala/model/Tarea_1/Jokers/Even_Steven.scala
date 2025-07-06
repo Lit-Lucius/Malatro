@@ -17,4 +17,6 @@ class Even_Steven extends IJokers{
   def applyToScore(score: IScore, playedCards: Set[ICards]): IScore = {
     effect(playedCards, score)
   }
+  
+  
 }

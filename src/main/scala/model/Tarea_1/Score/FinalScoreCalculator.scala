@@ -1,34 +1,31 @@
 package model.Tarea_1.Score
 
-import model.Tarea_1.PlayableCards.ICards
 import model.Tarea_1.Jokers.IJokers
-import model.Tarea_1.PokerCombinations.{Evaluator, ICombinations}
+import model.Tarea_1.PlayableCards.ICards
+import model.Tarea_1.PokerCombinations.Evaluator
 
-object FinalScoreCalculator {
+class FinalScoreCalculator {
+
+  private val evaluator = new Evaluator()
 
   def calculateFinalScore(cards: Set[ICards], jokers: List[IJokers]): IScore = {
-    val baseScore: IScore = new Score(0, 1)
-    val evaluator = new Evaluator()
+    val combinationResult = evaluator.evaluate(cards)
 
-    val evaluated: Option[(IScore, ICombinations)] = evaluator.evaluate(cards)
-    val combinationScore: IScore = evaluated match {
-      case Some((score, _)) => score
-      case None => baseScore
+    var currentScore: IScore = combinationResult match {
+      case Some((score, _)) =>
+        val cardValueTotal = cards.map(_.getValue).sum
+        new Score(score.getChips + cardValueTotal, score.getMultiplier)
+      case None =>
+        new Score(cards.map(_.getValue).sum, 1)
     }
 
-    val afterCardsScore = cards.foldLeft(combinationScore) { (score, card) =>
-      new Score(score.getChips + card.getValue, score.getMultiplier)
+    for (joker <- jokers) {
+      currentScore = joker.applyToScore(currentScore, cards)
     }
 
-    val afterRanksSuits = cards.foldLeft(afterCardsScore) { (score, card) =>
-      val rankApplied = card.getRank.applyToScore(score, null, cards) // Pasamos null para joker porque lo aplicamos después
-      card.getSuits.applyToScore(rankApplied, null, cards)
-    }
-
-    val afterJokers = jokers.foldLeft(afterRanksSuits) { (score, joker) =>
-      joker.applyToScore(score, cards)
-    }
-
-    afterJokers
+    currentScore
   }
 }
+
+
+
