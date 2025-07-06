@@ -4,6 +4,9 @@ import model.Tarea_1.Jokers.IJokers
 import model.Tarea_1.PlayableCards.ICards
 import model.Tarea_1.Score.{IScore, Score}
 
+/**
+ * When in a play are not combinations, this is the base combination, that take the highest card value in the play
+ */
 class HighCard extends ICombinations{
   //if no one poker combination return score, highcard return
   def evaluate(cards: Set[ICards]): Option[IScore] = {

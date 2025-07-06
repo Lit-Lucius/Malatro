@@ -8,7 +8,9 @@ import model.Tarea_1.Suits.{Club, Diamond, Heart, Spade}
 import munit.FunSuite
 
 class ScoreTest extends FunSuite{
-  // testing score functions
+  /**
+   * testing score functions
+   */
   test("Correct chips") {
     val score = new Score(150, 2)
     assert(score.getChips == 150)

@@ -7,7 +7,10 @@ class TurnControl extends ITurnControl{
   private val maxDiscards: Int = 3
   private var plays: Int = 0
   private var discards: Int = 0
-  
+
+  /**
+   * The turn control class moves the game in turns, like every play made in the game
+   */
   //new play add 1 to count
   def newPlay(): Unit={
     if(!CanPlayMore){

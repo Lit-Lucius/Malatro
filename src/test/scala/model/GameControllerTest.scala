@@ -4,7 +4,9 @@ import model.Tarea_1.PlayableCards.{ICards, Two, Three}
 import model.Tarea_1.Suits.Club
 
 class GameControllerTest extends FunSuite {
-
+  /**
+   * Testing the move of states
+   */
   test("Initial state") {
     val controller = new GameController()
     assert(controller.state.isInstanceOf[WaitingForStart])

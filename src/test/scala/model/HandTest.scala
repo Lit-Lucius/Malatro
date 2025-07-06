@@ -8,7 +8,9 @@ import model.Tarea_1.Suits.{Club, Diamond, Heart, Spade}
 import munit.FunSuite
 
 class HandTest extends FunSuite{
-  //testing every function in hand
+  /**
+   * testing every function in hand
+   */
   test("Add cards to hand") {
     val hand = new Hand(Set(), Set())
     val ace = new Ace(Heart)

@@ -7,7 +7,10 @@ import munit.FunSuite
 class CardTest extends FunSuite{
 val diamond = Diamond
 val heart = Heart
-  // Initalizing cards
+
+  /**
+   * Initalizing cards
+   */
   val ace = new Ace(diamond)
   val two = new Two(heart)
   val three = new Three(diamond)
@@ -22,7 +25,9 @@ val heart = Heart
   val queen = new Q(heart)
   val king = new K(diamond)
 
-// test for every single card
+  /**
+   * test for every single card
+   */
   test("Ace") {
     assert(ace.getValue == 11)
     assert(ace.getOrder == Set(1, 14))

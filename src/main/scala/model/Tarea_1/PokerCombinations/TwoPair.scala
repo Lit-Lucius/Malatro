@@ -4,6 +4,9 @@ import model.Tarea_1.Jokers.IJokers
 import model.Tarea_1.PlayableCards.ICards
 import model.Tarea_1.Score.{IScore, Score}
 
+/**
+ * Two pairs is when in the play are two pairs (haha) 
+ */
 class TwoPair extends ICombinations{
   def evaluate(cards: Set[ICards]): Option[IScore] = {
     //look if are at least 4 cards, if arnet, cant be a two pair

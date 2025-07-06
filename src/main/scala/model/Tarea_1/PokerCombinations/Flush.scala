@@ -4,6 +4,9 @@ import model.Tarea_1.Jokers.IJokers
 import model.Tarea_1.PlayableCards.ICards
 import model.Tarea_1.Score.{IScore, Score}
 
+/**
+ * Flush combination means that every card suit in the play is the same
+ */
 class Flush extends ICombinations {
   def evaluate(cards: Set[ICards]): Option[IScore] ={
     //if are not 5 cards, cant be a flush

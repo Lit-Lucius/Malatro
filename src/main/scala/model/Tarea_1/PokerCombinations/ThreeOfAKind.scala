@@ -4,6 +4,9 @@ import model.Tarea_1.Jokers.IJokers
 import model.Tarea_1.PlayableCards.ICards
 import model.Tarea_1.Score.{IScore, Score}
 
+/**
+ * Three of a kind is three cards with the same value
+ */
 class ThreeOfAKind extends ICombinations{
   def evaluate(cards: Set[ICards]): Option[IScore] = {
     //look if are at least 3 cards, if arent, cant be a TOK

@@ -6,7 +6,9 @@ import model.Tarea_1.Exceptions
 import model.Tarea_1.Exceptions.{InvalidIndToDiscardException, InvalidIndToPlayException, MaxCardsToDiscardException, MaxCardsToPlayException, MinCardsToDiscardException, MinCardsToPlayException}
 
 class TurnControlTest extends FunSuite{
-  //testing turn control 
+  /**
+   * testing turn control
+   */
   test("3 plays max") {
     val tc = new TurnControl()
 

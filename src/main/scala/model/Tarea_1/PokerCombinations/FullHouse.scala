@@ -4,6 +4,9 @@ import model.Tarea_1.Jokers.IJokers
 import model.Tarea_1.PlayableCards.ICards
 import model.Tarea_1.Score.{IScore, Score}
 
+/**
+ * Full house is when in the play are a pair and a Three of a kind
+ */
 class FullHouse extends ICombinations{
   def evaluate(cards: Set[ICards]): Option[IScore] = {
     //if cards are not 5, cant be a FH

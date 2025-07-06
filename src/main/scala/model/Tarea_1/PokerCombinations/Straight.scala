@@ -4,6 +4,10 @@ import model.Tarea_1.Jokers.IJokers
 import model.Tarea_1.PlayableCards.ICards
 import model.Tarea_1.Score.{IScore, Score}
 
+/**
+ * Straight combination is when there are a stair of values (five consecutive values)
+ * In this class there are a acejustedValues val, to adjust the ace (that can be 1 or 14 order)
+ */
 class Straight extends ICombinations{
   def evaluate(cards: Set[ICards]): Option[IScore] = {
     //look if are 5 cards, if arent, cant be a straight

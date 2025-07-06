@@ -5,6 +5,10 @@ import model.Tarea_1.PlayableCards.ICards
 import model.Tarea_1.Score.FinalScoreCalculator
 import model.Tarea_1.TurnControl.TurnControl
 
+/**
+ * This is the heart of the game controller, this is the state when the player is doing actions in the game
+ * Is important to keep in the state in every game action
+ */
 class Playing(controller: GameController) extends GameState {
   private val turnControl = new TurnControl()
   private val scoreCalculator = new FinalScoreCalculator()

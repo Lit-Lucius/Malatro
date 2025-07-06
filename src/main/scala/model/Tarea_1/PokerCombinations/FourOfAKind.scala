@@ -4,6 +4,9 @@ import model.Tarea_1.Jokers.IJokers
 import model.Tarea_1.PlayableCards.ICards
 import model.Tarea_1.Score.{IScore, Score}
 
+/**
+ * Four of a kind combination means that there are 4 cards with the same value
+ */
 class FourOfAKind extends ICombinations{
   def evaluate(cards: Set[ICards]): Option[IScore] = {
     //if are less than 4 cards, cant be a FOK

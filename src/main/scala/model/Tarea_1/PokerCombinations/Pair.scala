@@ -4,6 +4,9 @@ import model.Tarea_1.Jokers.IJokers
 import model.Tarea_1.PlayableCards.ICards
 import model.Tarea_1.Score.{IScore, Score}
 
+/**
+ * Pair combination is auto explicative, two cards with the same value
+ */
 class Pair extends ICombinations{
   def evaluate(cards: Set[ICards]): Option[IScore] = {
     //look if are at least 2 cards, if not, is not a pair

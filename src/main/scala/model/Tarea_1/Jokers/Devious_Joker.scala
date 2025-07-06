@@ -4,6 +4,9 @@ import model.Tarea_1.PlayableCards.ICards
 import model.Tarea_1.PokerCombinations.Straight
 import model.Tarea_1.Score.{IScore, Score}
 
+/**
+ * This is the devious joker, that give 100 more chips is in the play are a straight
+ */
 class Devious_Joker extends IJokers{
   def effect(playedCards: Set[ICards], baseScore: IScore) = {
     val straight = new Straight()

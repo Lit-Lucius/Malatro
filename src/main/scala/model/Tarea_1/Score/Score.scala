@@ -6,6 +6,9 @@ import model.Tarea_1.PokerCombinations.{Evaluator, ICombinations}
 import model.Tarea_1.Ranks.IRank
 import model.Tarea_1.Suits.ISuits
 
+/**
+ * The basic structure to get score in the game
+ */
 class Score(private val chips: Int , private val mult: Int) extends IScore{
   def getChips: Int = chips //chips
   def getMultiplier: Int = mult //and multiplier

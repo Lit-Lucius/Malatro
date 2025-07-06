@@ -1,5 +1,8 @@
 package model.Tarea_1.Ranks
 
+/**
+ * I prefer to use ranks as objects to make easier to get 
+ */
 object Ranks {
   val Ace = new Rank("As", 11, Set(1, 14), "impair")
   val Two = new Rank("Dos", 2, Set(2), "pair")

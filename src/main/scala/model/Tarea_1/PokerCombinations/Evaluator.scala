@@ -3,6 +3,9 @@ package model.Tarea_1.PokerCombinations
 import model.Tarea_1.PlayableCards.{AbstractCards, ICards}
 import model.Tarea_1.Score.IScore
 
+/**
+ * This class make the hierarchy of the poker combinations
+ */
 class Evaluator {
 
   private val handEvaluators = List(

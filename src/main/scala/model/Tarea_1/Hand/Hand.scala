@@ -4,6 +4,9 @@ import model.Tarea_1.Exceptions.{InvalidCardException, InvalidJokerException, Ma
 import model.Tarea_1.Jokers.IJokers
 import model.Tarea_1.PlayableCards.ICards
 
+/**
+ * This is the hand class, where the cards and jokers adds and discards
+ */
 class Hand(private var currentCards: Set[ICards], private var currentJokers: Set[IJokers]) extends IHand{
   def getCards: Set[ICards] = currentCards
   def getJokers: Set[IJokers] = currentJokers
