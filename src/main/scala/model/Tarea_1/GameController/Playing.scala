@@ -15,13 +15,13 @@ class Playing(controller: GameController) extends GameState {
   override def playCards(cards: Set[ICards]): Unit = {
     try {
       if (!turnControl.CanPlayMore) {
-        println("No puedes jugar más cartas en esta partida.")
+        println("No puedes jugar más cartas en esta partida")
         controller.endGame()
         return
       }
       
       if (!cards.subsetOf(currentCards)) {
-        println("Algunas cartas a jugar no están en la mano actual.")
+        println("Algunas cartas a jugar no están en la mano actual")
         return
       }
       
@@ -33,7 +33,7 @@ class Playing(controller: GameController) extends GameState {
       println(s"Jugaste cartas: $cards. Puntaje obtenido: Chips=${score.getChips}, Multiplicador=${score.getMultiplier}")
       
       if (!turnControl.CanPlayMore) {
-        println("Se acabaron tus jugadas disponibles. Fin del juego.")
+        println("Se acabaron tus jugadas disponibles. Fin del juego")
         controller.endGame()
       }
 
@@ -46,11 +46,11 @@ class Playing(controller: GameController) extends GameState {
   override def discardCards(cards: Set[ICards]): Unit = {
     try {
       if (!turnControl.CanDiscardMore) {
-        println("No puedes descartar más cartas en esta partida.")
+        println("No puedes descartar más cartas en esta partida")
         return
       }
       if (!cards.subsetOf(currentCards)) {
-        println("Algunas cartas a descartar no están en la mano actual.")
+        println("Algunas cartas a descartar no están en la mano actual")
         return
       }
       
@@ -66,10 +66,10 @@ class Playing(controller: GameController) extends GameState {
     }
   }
 
-  override def startGame(): Unit = println("El juego ya está en curso.")
+  override def startGame(): Unit = println("El juego ya está en curso")
 
   override def endGame(): Unit = {
-    println("Terminando la partida...")
+    println("Terminando la partida")
     controller.state = new GameOver(controller)
   }
   
